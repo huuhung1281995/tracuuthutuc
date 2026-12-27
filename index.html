@@ -35,7 +35,13 @@ button:hover{background:var(--primary-dark)}
 .field p{margin:0;white-space:pre-line}
 .field ul{margin:5px 0 0;padding-left:22px}
 .field li{margin:5px 0}
-.link{display:inline-block;margin-top:7px;color:var(--primary);overflow-wrap:anywhere}
+.link-row{margin:0}
+.link{color:var(--primary);text-decoration:underline;overflow-wrap:anywhere}
+.link:hover{color:var(--primary-dark)}
+.qr-wrap{margin-top:12px;display:flex;justify-content:center}
+.qr-box{display:inline-flex;flex-direction:column;align-items:center;gap:6px;padding:12px;border:1px solid var(--border);border-radius:10px;background:#f8fbfe}
+.qr-box img{width:148px;height:148px;display:block}
+.qr-caption{font-size:12px;color:var(--muted);font-weight:700;text-align:center}
 .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tag{font-size:12px;background:#edf5fc;color:#145da0;border-radius:30px;padding:4px 9px;font-weight:700}
 .empty{background:white;border:1px dashed #bdc9d8;border-radius:12px;text-align:center;padding:35px 18px;color:var(--muted)}
@@ -60,7 +66,7 @@ footer{max-width:1050px;margin:0 auto;padding:0 16px 25px;color:var(--muted);fon
   </section>
   <section id="results" class="results" aria-live="polite"></section>
 </main>
-<footer>Nguồn nội dung: tài liệu “Tổng hợp 12 thủ tục hành chính cấp xã phổ biến” do người dùng cung cấp. Thông tin trong công cụ được giữ theo tài liệu nguồn.</footer>
+<footer>Nguồn nội dung: Danh mục thủ tục hành chính Công an cấp xã (16 thủ tục, gồm phần mở rộng) do người dùng cung cấp. Thông tin trong công cụ được giữ theo tài liệu nguồn.</footer>
 <script>
 const procedures = [
 {number:1,title:"Thủ tục Đăng ký thường trú",authority:"Công an cấp xã nơi công dân chuyển đến sinh sống hợp pháp.",documents:[
@@ -70,58 +76,89 @@ const procedures = [
 ],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia / ứng dụng VNeID hoặc nộp trực tiếp tại Công an xã.",deadline:"07 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"20.000 đồng/lần (nộp trực tiếp) hoặc 10.000 đồng/lần (nộp trực tuyến); miễn phí cho các đối tượng chính sách theo quy định.",url:"https://dichvucong.gov.vn"},
 {number:2,title:"Thủ tục Đăng ký tạm trú",authority:"Công an cấp xã nơi công dân đến tạm trú (từ 30 ngày trở lên).",documents:[
 "Tờ khai thay đổi thông tin cư trú (Mẫu CT01); người chưa thành niên cần có ý kiến đồng ý của cha, mẹ hoặc người giám hộ.",
-"Giấy tờ chứng minh chỗ ở hợp pháp (hợp đồng thuê trọ, mượn nhà, ở nhờ... nếu hệ thống chưa tự động trích xuất được dữ liệu).",
-"Ý kiến đồng ý của chủ sở hữu chỗ ở hợp pháp (ghi nhận trên tờ khai CT01 hoặc xác nhận điện tử qua VNeID)."
-],submission:"Nộp trực tuyến trên Cổng Dịch vụ công Quốc gia / VNeID hoặc nộp trực tiếp tại Công an xã.",deadline:"03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"15.000 đồng/lần (nộp trực tiếp) hoặc 7.000 đồng/lần (nộp trực tuyến, tùy chính sách miễn/giảm của địa phương).",url:"https://dichvucong.gov.vn"},
-{number:3,title:"Thủ tục Khai báo tạm vắng",authority:"Công an cấp xã nơi công dân đang cư trú.",documents:[
-"Đề nghị khai báo tạm vắng (trực tiếp, qua điện thoại/hộp thư điện tử hoặc biểu mẫu điện tử trên VNeID/Cổng Dịch vụ công).",
-"Thông tin cá nhân, lý do tạm vắng, thời gian tạm vắng và địa chỉ nơi đến (theo quy định đối với từng nhóm đối tượng)."
-],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia / VNeID, gửi qua bưu chính hoặc nộp trực tiếp tại Công an xã.",deadline:"Giải quyết ngay trong ngày (trường hợp phức tạp hoặc cần xác minh thì không quá 03 ngày làm việc).",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
-{number:4,title:"Thủ tục Xác nhận thông tin về cư trú (Mẫu CT07)",authority:"Công an cấp xã nơi công dân đang thường trú, tạm trú hoặc nơi ở hiện tại.",documents:[
-"Tờ khai thay đổi thông tin cư trú (Mẫu CT01) hoặc yêu cầu xác nhận trực tuyến trên ứng dụng VNeID / Cổng Dịch vụ công.",
-"Thẻ Căn cước/CCCD (đối chiếu thông tin khi nộp trực tiếp)."
-],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia / ứng dụng VNeID hoặc nộp trực tiếp tại Công an xã.",deadline:"01 ngày làm việc (nếu thông tin đã có trong Cơ sở dữ liệu quốc gia về dân cư) hoặc tối đa 03 ngày làm việc (nếu cần xác minh).",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
-{number:5,title:"Thủ tục Đăng ký khai sinh",authority:"UBND cấp xã nơi cư trú của người cha hoặc người mẹ.",documents:[
-"Tờ khai đăng ký khai sinh theo mẫu quy định.",
-"Giấy chứng sinh do cơ sở y tế cấp (hoặc văn bản xác nhận của người làm chứng / giấy cam đoan về việc sinh nếu không có giấy chứng sinh).",
-"Giấy chứng nhận kết hôn của cha, mẹ (xuất trình hoặc để cán bộ tự tra cứu trên hệ thống dữ liệu)."
-],submission:"Nộp trực tuyến trên Cổng Dịch vụ công Quốc gia / liên thông 3-trong-1 (khai sinh, thường trú, cấp thẻ BHYT) hoặc nộp trực tiếp tại UBND xã.",deadline:"Giải quyết ngay trong ngày tiếp nhận hồ sơ (nếu nhận sau 15 giờ thì trả kết quả vào ngày làm việc tiếp theo).",fee:"Miễn phí đăng ký khai sinh đúng hạn (phí cấp bản sao trích lục theo quy định của HĐND tỉnh/thành phố).",url:"https://dichvucong.gov.vn"},
-{number:6,title:"Thủ tục Đăng ký kết hôn",authority:"UBND cấp xã nơi cư trú của một trong hai bên nam, nữ.",documents:[
-"Tờ khai đăng ký kết hôn theo mẫu (hai bên có thể khai chung một tờ khai).",
-"Giấy xác nhận tình trạng hôn nhân (chỉ cần nộp nếu không tra cứu được thông tin trên Cơ sở dữ liệu hộ tịch điện tử).",
-"Bản sao trích lục ly hôn hoặc giấy chứng tử (nếu một trong hai bên đã từng kết hôn)."
-],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia hoặc nộp trực tiếp tại UBND xã (khi nhận kết quả hai bên phải có mặt trực tiếp để ký Sổ kết hôn).",deadline:"Giải quyết ngay trong ngày (trường hợp cần xác minh điều kiện kết hôn thì không quá 05 ngày làm việc).",fee:"Miễn phí đối với công dân Việt Nam cư trú trong nước.",url:"https://dichvucong.gov.vn"},
-{number:7,title:"Thủ tục Đăng ký khai tử",authority:"UBND cấp xã nơi cư trú cuối cùng của người đã mất.",documents:[
-"Tờ khai đăng ký khai tử theo mẫu quy định.",
-"Giấy báo tử hoặc giấy tờ thay giấy báo tử (do bệnh viện, cơ quan có thẩm quyền cấp hoặc xác nhận)."
-],submission:"Nộp trực tuyến trên Cổng Dịch vụ công Quốc gia (có thể thực hiện liên thông với xóa đăng ký thường trú, hưởng trợ cấp mai táng) hoặc nộp trực tiếp tại UBND xã.",deadline:"Giải quyết ngay trong ngày tiếp nhận hồ sơ (nếu nhận sau 15 giờ thì trả kết quả vào ngày làm việc tiếp theo).",fee:"Miễn phí đăng ký khai tử đúng hạn.",url:"https://dichvucong.gov.vn"},
-{number:8,title:"Thủ tục Cấp Giấy xác nhận tình trạng hôn nhân (Giấy độc thân)",authority:"UBND cấp xã nơi thường trú của công dân Việt Nam (nếu không có nơi thường trú thì tại nơi tạm trú).",documents:[
-"Tờ khai cấp Giấy xác nhận tình trạng hôn nhân theo mẫu quy định.",
-"Giấy tờ chứng minh đã ly hôn hoặc vợ/chồng đã chết (nếu đã từng kết hôn và thông tin chưa có trong hệ thống dữ liệu)."
-],submission:"Nộp trực tuyến trên Cổng Dịch vụ công Quốc gia hoặc nộp trực tiếp tại Bộ phận Một cửa UBND xã.",deadline:"03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ (nếu cần xác minh thêm thì không quá 20 ngày làm việc).",fee:"Theo mức thu của HĐND tỉnh/thành phố (thông thường từ 10.000 – 15.000 đồng/lần; miễn phí cho đối tượng chính sách).",url:"https://dichvucong.gov.vn"},
-{number:9,title:"Thủ tục Chứng thực bản sao từ bản chính (Sao y bản chính)",authority:"UBND cấp xã (hoặc Phòng Tư pháp, tổ chức hành nghề công chứng).",documents:[
-"Bản chính giấy tờ, văn bản dùng làm cơ sở để chứng thực bản sao.",
-"Bản sao cần chứng thực (hoặc yêu cầu cơ quan chứng thực chụp trực tiếp từ bản chính)."
-],submission:"Nộp trực tiếp tại Bộ phận Một cửa của UBND cấp xã (hoặc đặt lịch/yêu cầu chứng thực bản sao điện tử qua Cổng Dịch vụ công Quốc gia).",deadline:"Giải quyết ngay trong ngày tiếp nhận (hoặc ngày làm việc tiếp theo nếu tiếp nhận sau 15 giờ / số lượng nhiều).",fee:"2.000 đồng/trang (từ trang thứ 3 trở lên thu 1.000 đồng/trang, tối đa không quá 200.000 đồng/bản).",url:"https://dichvucong.gov.vn"},
-{number:10,title:"Thủ tục Chứng thực chữ ký trong các giấy tờ, văn bản",authority:"UBND cấp xã (Chủ tịch hoặc Phó Chủ tịch UBND xã ký chứng thực).",documents:[
-"Dự thảo giấy tờ, văn bản mà người yêu cầu cần chứng thực chữ ký (giấy ủy quyền không có thù lao, giấy cam kết, sơ yếu lý lịch...).",
-"Thẻ Căn cước/CCCD hoặc Hộ chiếu còn giá trị sử dụng (để đối chiếu nhân thân)."
-],submission:"Nộp và ký trực tiếp trước mặt người tiếp nhận hồ sơ tại Bộ phận Một cửa của UBND cấp xã.",deadline:"Giải quyết ngay trong ngày tiếp nhận hồ sơ (nếu nhận sau 15 giờ thì trả vào ngày làm việc tiếp theo).",fee:"10.000 đồng/trường hợp."},
-{number:11,title:"Thủ tục Hòa giải tranh chấp đất đai tại cấp xã",authority:"UBND cấp xã nơi có đất đang xảy ra tranh chấp.",documents:[
-"Đơn yêu cầu giải quyết tranh chấp đất đai (ghi rõ thông tin các bên, nội dung tranh chấp và yêu cầu hòa giải).",
-"Các giấy tờ, tài liệu chứng minh quyền sử dụng đất hoặc nguồn gốc đất (bản sao Giấy chứng nhận, giấy tờ mua bán, trích lục bản đồ... nếu có)."
-],submission:"Nộp trực tiếp tại Bộ phận Một cửa UBND xã hoặc gửi qua đường bưu chính.",deadline:"Không quá 30 ngày làm việc kể từ ngày nhận được đơn yêu cầu giải quyết tranh chấp đất đai (theo Luật Đất đai hiện hành).",fee:"Miễn phí (0 đồng)."},
-{number:12,title:"Thủ tục Xác nhận/Đăng ký hưởng trợ cấp xã hội hằng tháng",authority:"UBND cấp xã nơi người đủ điều kiện đang cư trú (tiếp nhận và thẩm định trình Chủ tịch UBND cấp xã/huyện quyết định theo phân cấp).",documents:[
-"Tờ khai đề nghị trợ giúp xã hội theo mẫu quy định (áp dụng cho người cao tuổi, người khuyết tật, trẻ em có hoàn cảnh đặc biệt, hộ nghèo...).",
-"Bản sao Giấy chứng nhận khuyết tật, giấy tờ chứng minh tuổi/điều kiện sức khỏe hoặc hoàn cảnh gia đình (nếu hệ thống chưa tự trích xuất được)."
-],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Quốc gia hoặc nộp trực tiếp tại Bộ phận Một cửa UBND xã.",deadline:"07 – 15 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ (bao gồm thời gian niêm yết công khai tại xã và thẩm định).",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"}
+"Giấy tờ chứng minh chỗ ở hợp pháp (hợp đồng thuê trọ, mượn nhà, ở nhờ... nếu hệ thống chưa tự động trích xuất được dữ liệu)."
+],submission:"Nộp trực tuyến trên Cổng Dịch vụ công / VNeID hoặc nộp trực tiếp tại Công an xã.",deadline:"03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"15.000 đồng/lần (nộp trực tiếp) hoặc 7.000 đồng/lần (nộp trực tuyến). Thời hạn tạm trú tối đa 02 năm và có thể gia hạn nhiều lần.",url:"https://dichvucong.gov.vn"},
+{number:3,title:"Thủ tục Xóa đăng ký thường trú / Xóa đăng ký tạm trú",authority:"Công an cấp xã nơi công dân đang đăng ký thường trú hoặc tạm trú.",documents:[
+"Tờ khai thay đổi thông tin cư trú (Mẫu CT01).",
+"Giấy tờ chứng minh thuộc diện xóa đăng ký (giấy chứng tử, quyết định ra nước ngoài định cư, hợp đồng chấm dứt thuê nhà...) nếu chưa có trong cơ sở dữ liệu chia sẻ."
+],submission:"Nộp trực tuyến qua Cổng Dịch vụ công / VNeID hoặc trực tiếp tại Công an xã. Lưu ý: Công dân thuộc diện xóa tạm trú cần khai báo trong vòng 07 ngày.",deadline:"05 ngày làm việc đối với xóa thường trú; 03 ngày làm việc đối với xóa tạm trú.",fee:"Không thu lệ phí.",url:"https://dichvucong.gov.vn"},
+{number:4,title:"Thủ tục Cấp, cấp đổi, cấp lại thẻ Căn cước",authority:"Công an cấp xã (tại các điểm tiếp nhận được phân cấp) hoặc cơ quan quản lý căn cước Công an cấp huyện/tỉnh.",documents:[
+"Công dân không cần mang tờ khai giấy; đến trực tiếp để thu nhận vân tay, chụp ảnh khuôn mặt và mống mắt.",
+"Xuất trình thẻ Căn cước/CCCD cũ (ếu đổi thẻ) hoặc thông tin trên VNeID.",
+"Lưu ý: Công dân có VNeID mức 2 được miễn thủ tục cấp đổi thẻ khi thay đổi địa giới hành chính theo quy định mới."
+],submission:"Đặt lịch hẹn trực tuyến qua ứng dụng VNeID / Cổng Dịch vụ công rồi đến điểm thu nhận theo lịch, hoặc đến làm trực tiếp.",deadline:"07 ngày làm việc kể từ ngày nhận đủ hồ sơ.",fee:"Miễn phí khi cấp lần đầu, đổi thẻ do đến độ tuổi quy định hoặc lỗi của cơ quan quản lý; thu 30.000 đồng (cấp đổi) hoặc 50.000 đồng (cấp lại) nếu thực hiện trực tuyến (giảm 50% so với nộp trực tiếp).",url:"https://dichvucong.gov.vn"},
+{number:5,title:"Thủ tục Đăng ký tài khoản định danh điện tử (VNeID mức độ 2)",authority:"Công an cấp xã trên toàn quốc (không phụ thuộc nơi cư trú).",documents:[
+"Thẻ Căn cước công dân gắn chip hoặc thẻ Căn cước còn hiệu lực.",
+"Số điện thoại chính chủ đã đăng ký thông tin thuê bao trùng khớp với CCCD.",
+"(Tùy chọn) Các giấy tờ muốn tích hợp thêm: Giấy phép lái xe, Đăng ký xe, Thẻ BHYT, Mã số thuế..."
+],submission:"Công dân đến trực tiếp Công an cấp xã để cán bộ chụp ảnh chân dung, lấy vân tay xác thực và kích hoạt qua tin nhắn SMS.",deadline:"Không quá 01 ngày làm việc (trường hợp đã có thẻ Căn cước gắn chip) hoặc không quá 03 ngày làm việc (trường hợp chưa có thẻ)."},
+{number:6,title:"Thủ tục Cấp đổi, cấp lại Giấy phép lái xe (GPLX)",authority:"Tiếp nhận trực tiếp tại Công an cấp xã, Phòng CSGT hoặc trực tuyến trên Cổng Dịch vụ công Bộ Công an.",documents:[
+"Đơn đề nghị đổi, cấp lại GPLX theo mẫu.",
+"Giấy khám sức khỏe điện tử của người lái xe còn hiệu lực (trừ GPLX hạng A1, A, B1).",
+"Bản sao hoặc ảnh chụp 2 mặt GPLX cũ và thẻ Căn cước.",
+"Ảnh chân dung nền xanh (chụp trực tiếp tại nơi tiếp nhận hoặc tải file lên cổng DVC)."
+],submission:"Nộp trực tuyến trên Cổng DVC cấp đổi GPLX (đăng nhập bằng VNeID) hoặc nộp trực tiếp tại bộ phận tiếp nhận Công an xã.",deadline:"05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"115.000 đồng/lần (nộp trực tuyến) hoặc 135.000 đồng/lần (nộp trực tiếp).",url:"https://dichvucong.gov.vn"},
+{number:7,title:"Thủ tục Cấp Giấy xác nhận thông tin về cư trú (Mẫu CT07)",authority:"Bất kỳ Công an cấp xã nào trên toàn quốc (không phụ thuộc nơi thường trú/tạm trú).",documents:[
+"Tờ khai thay đổi thông tin cư trú (Mẫu CT01); nếu nộp trực tuyến qua VNeID hoặc Cổng Dịch vụ công thì khai theo biểu mẫu điện tử có sẵn, không cần đính kèm bản scan CT01.",
+"Trường hợp đề nghị cấp xác nhận cho cả hộ gia đình phải do chủ hộ thực hiện hoặc có sự đồng ý/ủy quyền của chủ hộ (cá nhân tự xin cho bản thân thì không cần chủ hộ đồng ý)."
+],submission:"Nộp trực tuyến qua ứng dụng VNeID (mục Thủ tục hành chính -> Đăng ký, quản lý cư trú -> Xác nhận thông tin về cư trú), Cổng Dịch vụ công Bộ Công an hoặc trực tiếp tại Công an cấp xã.",deadline:"Không quá 1/2 ngày làm việc nếu thông tin đã có trong Cơ sở dữ liệu quốc gia về dân cư; không quá 03 ngày làm việc nếu phải xác minh bổ sung. Giấy CT07 có giá trị sử dụng 01 năm kể từ ngày cấp.",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
+{number:8,title:"Thủ tục Khai báo tạm vắng",authority:"Công an cấp xã nơi công dân đang cư trú (hoặc khai báo trực tuyến).",documents:[
+"Đối tượng bắt buộc khai báo: Bị can, bị cáo đang tại ngoại; người bị kết án phạt tù chưa có quyết định thi hành án hoặc được hoãn, tạm đình chỉ, hưởng án treo; người đang chịu quản chế, cải tạo không giam giữ, tha tù trước thời hạn có điều kiện; người trong độ tuổi nghĩa vụ quân sự/dân quân tự vệ vắng mặt theo quy định. (Công dân thông thường đi công tác, du lịch không bắt buộc phải khai báo tạm vắng).",
+"Đề nghị khai báo tạm vắng (hoặc biểu mẫu điện tử trên VNeID / Cổng Dịch vụ công).",
+"Văn bản đồng ý của cơ quan có thẩm quyền giám sát, quản lý (đối với các đối tượng đang chấp hành biện pháp tư pháp/thi hành án)."
+],submission:"Trực tuyến qua VNeID, Cổng Dịch vụ công Bộ Công an hoặc trực tiếp tại Công an cấp xã.",deadline:"Cấp phiếu khai báo tạm vắng ngay trong ngày tiếp nhận hồ sơ hợp lệ (không quá 01 ngày làm việc).",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
+{number:9,title:"Thủ tục Thông báo lưu trú",authority:"Công an cấp xã nơi có cơ sở lưu trú hoặc hộ gia đình có người đến lưu trú (dưới 30 ngày).",documents:[
+"Thông tin người đến lưu trú (Họ tên, số định danh cá nhân/CCCD/Hộ chiếu, thời gian lưu trú). Không cần nộp giấy tờ bản cứng."
+],submission:"Thực hiện trực tuyến qua ứng dụng VNeID (chức năng Thông báo lưu trú), Cổng Dịch vụ công Bộ Công an, phần mềm ASM (đối với cơ sở kinh doanh lưu trú) hoặc thông báo trực tiếp tại Công an cấp xã trước 23h00 của ngày có người đến lưu trú.",deadline:"Tiếp nhận và cập nhật ngay lập tức.",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
+{number:10,title:"Thủ tục Điều chỉnh thông tin về cư trú trong Cơ sở dữ liệu về cư trú (Tách hộ, đổi chủ hộ, chỉnh sửa thông tin)",authority:"Công an cấp xã nơi công dân đăng ký thường trú hoặc tạm trú.",documents:[
+"Tờ khai thay đổi thông tin cư trú (Mẫu CT01).",
+"Giấy tờ, tài liệu chứng minh việc điều chỉnh (ví dụ: văn bản thỏa thuận của các thành viên trong hộ về việc thay đổi chủ hộ; giấy tờ chứng minh thay đổi hộ tịch nếu chưa tự động đồng bộ từ cơ sở dữ liệu hộ tịch)."
+],submission:"Nộp trực tuyến qua Cổng Dịch vụ công / VNeID hoặc trực tiếp tại Công an cấp xã.",deadline:"03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"10.000 đồng/lần (nộp trực tiếp) hoặc 5.000 đồng/lần (nộp trực tuyến); miễn phí nếu điều chỉnh do sai sót của cơ quan quản lý hoặc thay đổi địa giới hành chính.",url:"https://dichvucong.gov.vn"},
+{number:11,title:"Thủ tục Điều chỉnh thông tin trong Cơ sở dữ liệu quốc gia về dân cư theo đề nghị của công dân",authority:"Công an cấp xã nơi công dân đăng ký thường trú hoặc tạm trú.",documents:[
+"Phiếu đề nghị giải quyết thủ tục về cư trú/dân cư (hoặc kê khai điện tử trên Cổng Dịch vụ công).",
+"Giấy tờ pháp lý chứng minh thông tin cần điều chỉnh, bổ sung (Giấy khai sinh, Trích lục cải chính hộ tịch, Quyết định của cơ quan có thẩm quyền...)."
+],submission:"Trực tuyến qua Cổng Dịch vụ công Bộ Công an hoặc trực tiếp tại Công an cấp xã.",deadline:"02 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
+{number:12,title:"Thủ tục Đăng ký, cấp biển số xe mô tô, xe gắn máy (kể cả xe máy điện) lần đầu",authority:"Công an cấp xã (tại các địa phương được phân cấp đăng ký xe theo Thông tư 79/2024/TT-BCA).",documents:[
+"Giấy khai đăng ký xe (kê khai trực tuyến trên Cổng Dịch vụ công hoặc VNeID để lấy mã hồ sơ).",
+"Giấy tờ của chủ xe (xuất trình tài khoản định danh điện tử VNeID mức độ 2 hoặc thẻ Căn cước).",
+"Chứng từ nguồn gốc xe (dữ liệu hóa đơn điện tử, phiếu kiểm tra chất lượng xuất xưởng được hệ thống kết nối tự động; chỉ nộp bản giấy nếu chưa có dữ liệu điện tử).",
+"Chứng từ hoàn thành nghĩa vụ tài chính (mã hồ sơ lệ phí trước bạ điện tử).",
+"Đưa xe trực tiếp đến trụ sở Công an cấp xã để kiểm tra thực tế (trừ trường hợp đăng ký xe lần đầu trực tuyến toàn trình đối với xe sản xuất, lắp ráp trong nước)."
+],submission:"Nộp trực tuyến toàn trình qua VNeID / Cổng Dịch vụ công Bộ Công an, hoặc nộp trực tuyến một phần và đến bấm biển tại Công an cấp xã.",deadline:"Cấp biển số định danh mới ngay sau khi tiếp nhận hồ sơ hợp lệ; cấp chứng nhận đăng ký xe không quá 02 ngày làm việc.",fee:"Theo quy định của Bộ Tài chính (từ 100.000 đồng đến 4.000.000 đồng tùy khu vực và giá trị xe).",url:"https://dichvucong.gov.vn"},
+{number:13,title:"Thủ tục Đăng ký sang tên, di chuyển xe mô tô, xe gắn máy (trong cùng tỉnh/thành phố)",authority:"Công an cấp xã nơi người mua xe cư trú (đối với các xã được phân cấp đăng ký xe).",documents:[
+"Giấy khai đăng ký xe.",
+"Giấy tờ của chủ xe mới (VNeID mức độ 2 hoặc thẻ Căn cước).",
+"Chứng từ chuyển quyền sở hữu xe (Hợp đồng mua bán, tặng cho có công chứng/chứng thực hoặc thực hiện xác thực điện tử trên Cổng Dịch vụ công).",
+"Chứng từ nộp lệ phí trước bạ.",
+"Chứng nhận thu hồi đăng ký, biển số xe (do cơ quan đăng ký xe của chủ cũ cấp).",
+"Đưa xe đến Công an cấp xã để kiểm tra số khung, số máy."
+],submission:"Kê khai trực tuyến trên Cổng Dịch vụ công Bộ Công an và nộp hồ sơ, kiểm tra xe tại Công an cấp xã.",deadline:"Không quá 02 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"50.000 đồng/lần (trường hợp giữ nguyên biển số định danh đã có) hoặc theo mức cấp biển mới nếu chưa có biển định danh.",url:"https://dichvucong.gov.vn"},
+{number:14,title:"Thủ tục Thu hồi chứng nhận đăng ký xe, biển số xe (khi bán xe, xe hết niên hạn, xe hỏng không sử dụng được)",authority:"Công an cấp xã nơi chủ xe cư trú (đối với xe thuộc thẩm quyền quản lý).",documents:[
+"Giấy khai thu hồi đăng ký, biển số xe (kê khai trên Cổng Dịch vụ công).",
+"Giấy tờ của chủ xe (VNeID mức độ 2 hoặc thẻ Căn cước).",
+"02 bản chà số máy, số khung của xe.",
+"Chứng nhận đăng ký xe và biển số xe (nếu bị mất phải có giải trình rõ lý do).",
+"Bản sao chứng từ chuyển quyền sở hữu xe (nếu làm thủ tục sang tên)."
+],submission:"Kê khai trực tuyến trên Cổng Dịch vụ công Bộ Công an, sau đó nộp lại chứng nhận đăng ký, biển số và bản chà số khung/số máy tại Công an cấp xã.",deadline:"Không quá 08 giờ làm việc (dịch vụ công toàn trình) hoặc không quá 02 ngày làm việc (nộp trực tiếp). Trường hợp mất giấy tờ/biển số phải xác minh 30 ngày.",fee:"Miễn phí (0 đồng).",url:"https://dichvucong.gov.vn"},
+{number:15,title:"Thủ tục Cấp đổi, cấp lại chứng nhận đăng ký xe, biển số xe",authority:"Công an cấp xã nơi chủ xe cư trú (đối với xe thuộc thẩm quyền quản lý).",documents:[
+"Giấy khai đăng ký xe.",
+"Giấy tờ của chủ xe (VNeID mức độ 2 hoặc thẻ Căn cước).",
+"Chứng nhận đăng ký xe cũ (ếu đổi chứng nhận) hoặc Biển số xe cũ (nếu đổi biển số hỏng, mờ). Không cần mang xe đến kiểm tra (trừ trường hợp xe cải tạo, thay đổi màu sơn)."
+],submission:"Trực tuyến toàn trình qua Cổng Dịch vụ công Bộ Công an / VNeID hoặc trực tiếp tại Công an cấp xã.",deadline:"Không quá 02 ngày làm việc (đối với cấp đổi chứng nhận đăng ký xe); không quá 07 ngày làm việc (đối với cấp đổi biển số). Trường hợp mất giấy tờ/biển số cần xác minh 30 ngày trước khi cấp lại.",fee:"50.000 đồng (đổi chứng nhận đăng ký kèm biển số) hoặc 30.000 đồng (chỉ đổi chứng nhận đăng ký).",url:"https://dichvucong.gov.vn"},
+{number:16,title:"Thủ tục Cấp mới, cấp đổi, cấp lại Giấy chứng nhận đủ điều kiện về an ninh, trật tự (ANTT)",authority:"Công an cấp xã (đối với cơ sở kinh doanh dịch vụ lưu trú quy mô dưới 10 phòng và hộ kinh doanh khí dầu mỏ hóa lỏng - gas trên địa bàn).",documents:[
+"Văn bản đề nghị cấp Giấy chứng nhận đủ điều kiện về ANTT (Mẫu số 03).",
+"Bản sao Giấy chứng nhận đăng ký hộ kinh doanh / Giấy chứng nhận đăng ký doanh nghiệp (nếu chưa có dữ liệu kết nối điện tử).",
+"Tài liệu chứng minh bảo đảm điều kiện an toàn về phòng cháy và chữa cháy (PCCC) theo quy định.",
+"Bản khai lý lịch (Mẫu số 02) kèm Phiếu lý lịch tư pháp (hoặc xác thực qua VNeID) của người chịu trách nhiệm về ANTT của cơ sở."
+],submission:"Nộp trực tuyến qua Cổng Dịch vụ công Bộ Công an (chức năng Dịch vụ công tổ chức/cá nhân trên VNeID) hoặc trực tiếp tại Công an cấp xã.",deadline:"Không quá 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.",fee:"300.000 đồng/lần (cấp mới);",url:"https://dichvucong.gov.vn"}
 ];
 
 const input=document.getElementById('searchInput');
 const results=document.getElementById('results');
 const normalize=s=>s.toLocaleLowerCase('vi').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'d').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
-function searchable(p){return normalize([p.number,p.title,p.authority,...p.documents,p.submission,p.deadline,p.fee].join(' '))}
+function searchable(p){return normalize([p.number,p.title,p.authority,...p.documents,p.submission,p.deadline,p.fee||''].join(' '))}
 function makeField(label,content){const div=document.createElement('div');div.className='field';const strong=document.createElement('strong');strong.textContent=label;div.appendChild(strong);if(Array.isArray(content)){const ul=document.createElement('ul');content.forEach(t=>{const li=document.createElement('li');li.textContent=t;ul.appendChild(li)});div.appendChild(ul)}else{const p=document.createElement('p');p.textContent=content;div.appendChild(p)}return div}
+function buildQrUrl(targetUrl){return 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(targetUrl)}
 function render(){
  const q=normalize(input.value);
  results.innerHTML='';
@@ -152,9 +189,26 @@ function render(){
  card.appendChild(makeField('Thẩm quyền:',p.authority));
  card.appendChild(makeField('Thành phần hồ sơ:',p.documents));
  card.appendChild(makeField('Cách thức nộp:',p.submission));
- if(p.url){const a=document.createElement('a');a.className='link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Liên kết nộp trực tuyến: '+p.url;const f=document.createElement('div');f.className='field';f.appendChild(a);card.appendChild(f)}
+ if(p.url){
+   const f=document.createElement('div');f.className='field';
+   const row=document.createElement('p');row.className='link-row';
+   row.appendChild(document.createTextNode('Liên kết nộp trực tuyến: '));
+   const a=document.createElement('a');a.className='link';a.href=p.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent=p.url;
+   row.appendChild(a);
+   f.appendChild(row);
+
+   const qrWrap=document.createElement('div');qrWrap.className='qr-wrap';
+   const qrBox=document.createElement('div');qrBox.className='qr-box';
+   const img=document.createElement('img');img.src=buildQrUrl(p.url);img.alt='Mã QR mở dịch vụ công';
+   const cap=document.createElement('div');cap.className='qr-caption';cap.textContent='Mã QR mở dịch vụ công';
+   qrBox.append(img,cap);
+   qrWrap.appendChild(qrBox);
+   f.appendChild(qrWrap);
+
+   card.appendChild(f);
+ }
  card.appendChild(makeField('Thời hạn giải quyết:',p.deadline));
- card.appendChild(makeField('Lệ phí:',p.fee));
+ if(p.fee){card.appendChild(makeField('Lệ phí:',p.fee))}
  results.appendChild(card);
 }
 document.getElementById('searchBtn').addEventListener('click',render);
